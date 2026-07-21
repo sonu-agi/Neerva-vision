@@ -84,6 +84,13 @@ You can tweak the internal variables at the top of `neerva_vision.py`:
 *   `CONFIDENCE_THRESHOLD`: Set between `0.0` and `1.0` (Default: `0.5`). Higher values reduce false positives.
 *   `LSTM_SEQUENCE_LENGTH`: Number of frames the behavior analyzer looks back on (Default: `30`).
 
+## 🧠 Components Overview
+
+*   **`neerva_vision.py`**: The main execution loop. Grabs frames, processes them, runs inference, tracks bounding boxes, calls the behavior analyzer, and draws the HUD.
+*   **`lstm_model.py`**: Contains the PyTorch neural network architecture for deep sequence analysis. Allows for verifying chaotic struggling movements.
+*   **`firebase_alerts.py`**: Handles FCM (Firebase Cloud Messaging) payload construction and dispatching to mobile devices.
+*   **`drowning_best.pt`**: Pre-trained model weights specialized in recognizing aquatic distress vs normal swimming.
+
 ## 🤝 Contributing
 For contributions, please submit a Pull Request to the `main` branch. 
 Ensure code adheres to standard PEP-8 style guidelines and test edge cases (low light, reflections) before merging.
