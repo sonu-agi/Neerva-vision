@@ -1,8 +1,19 @@
-# Neerva Vision - Drowning Detection System 🛟
+<div align="center">
+  <img src="assets/logo.png" alt="Neerva Logo" width="200"/>
+  <h1>Neerva Vision - Drowning Detection System 🛟</h1>
+</div>
+
+<p align="center">
+  <img src="assets/Neerva-Cover.jpg" alt="Neerva Cover" width="800"/>
+</p>
 
 Neerva Vision is an advanced, real-time edge AI computer vision pipeline designed for autonomous water rescue systems. This system actively monitors live video feeds (from fixed cameras, drone cameras, or Raspberry Pi modules) to identify potential drowning victims and dispatch emergency alerts to a physical rescue buoy and cloud servers.
 
 ## 🌟 System Architecture
+
+<div align="center">
+  <img src="assets/flow_1.png" alt="Architecture Flow" width="800"/>
+</div>
 
 The pipeline is designed to run efficiently on edge devices (like the Raspberry Pi 5 or NVIDIA Jetson Nano) and follows a multi-stage validation process:
 
@@ -11,11 +22,27 @@ The pipeline is designed to run efficiently on edge devices (like the Raspberry 
 3. **Behavioral Sequence Analysis:** Passes bounding box tracking history through a **PyTorch LSTM (Long Short-Term Memory)** neural network to validate complex physical struggling or submersion behavior over time.
 4. **Emergency Telemetry & Alerts:** Upon high-confidence detection, the system simultaneously pushes real-time location data locally (via serial/MQTT to the buoy) and globally (via Firebase Cloud Messaging) to the Lifeguard mobile application, activating LEDs and Sirens.
 
+### High-Level AI Flow
+
+<div align="center">
+  <img src="assets/flow_3.png" alt="AI Flowchart" width="600"/>
+</div>
+
+### Detailed Pipeline Flow
+
+<div align="center">
+  <img src="assets/flow_6.png" alt="Detailed Pipeline Flow" width="800"/>
+</div>
+
 ## 🛠️ Hardware Requirements
 
 *   **Compute Unit:** Raspberry Pi 5 / NVIDIA Jetson Nano / Modern PC
 *   **Camera:** Raspberry Pi Camera Module V3, USB Webcam, or RTSP Video Stream
 *   **Communication Module:** Wi-Fi / 4G LTE Gateway / LoRa Mesh for buoy coordination
+
+<div align="center">
+  <img src="assets/flow_8.png" alt="Neerva Buoy Prototype" width="500"/>
+</div>
 
 ## 📦 Installation & Setup
 
@@ -32,12 +59,14 @@ pip install -r requirements.txt
 ```
 
 ### 3. Setup Firebase Credentials (For Cloud Alerts)
-To enable the system to push notifications to the Lifeguard app and activate remote Sirens/LEDs, you must place your Firebase Admin SDK credential file in the project root:
+To enable the system to push notifications to the Lifeguard app and activate remote Sirens/LEDs:
 1. Navigate to your Firebase Console -> Project Settings -> Service Accounts.
 2. Generate a new private key and download the JSON file.
 3. Rename the downloaded file to `firebase-adminsdk.json` and place it in the `neerva-vision` folder.
 
-*(Note: If the file is omitted, the system will fall back to simulating IoT and cloud alerts in the terminal console).*
+<div align="center">
+  <img src="assets/flow_5.png" alt="Alert Flow" width="600"/>
+</div>
 
 ### 4. Provide Pre-Trained Weights
 Ensure the `drowning_best.pt` file (the fine-tuned YOLO model capable of classifying `Drowning`, `Person out of water`, and `Swimming`) is located in the root of this directory. 
@@ -51,16 +80,9 @@ python neerva_vision.py
 
 ### Configuration
 You can tweak the internal variables at the top of `neerva_vision.py`:
-*   `CAMERA_SOURCE`: Set to `0` for your primary webcam, or insert an RTSP stream URL string (e.g., `'rtsp://192.168.1.100:554/stream'`).
+*   `CAMERA_SOURCE`: Set to `0` for your primary webcam, or insert an RTSP stream URL.
 *   `CONFIDENCE_THRESHOLD`: Set between `0.0` and `1.0` (Default: `0.5`). Higher values reduce false positives.
 *   `LSTM_SEQUENCE_LENGTH`: Number of frames the behavior analyzer looks back on (Default: `30`).
-
-## 🧠 Components Overview
-
-*   **`neerva_vision.py`**: The main execution loop. Grabs frames, processes them, runs inference, tracks bounding boxes, calls the behavior analyzer, and draws the HUD.
-*   **`lstm_model.py`**: Contains the PyTorch neural network architecture for deep sequence analysis. Allows for verifying chaotic struggling movements.
-*   **`firebase_alerts.py`**: Handles FCM (Firebase Cloud Messaging) payload construction and dispatching to mobile devices.
-*   **`drowning_best.pt`**: Pre-trained model weights specialized in recognizing aquatic distress vs normal swimming.
 
 ## 🤝 Contributing
 For contributions, please submit a Pull Request to the `main` branch. 
