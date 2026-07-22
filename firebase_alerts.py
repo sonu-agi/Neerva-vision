@@ -1,19 +1,33 @@
 import firebase_admin
 from firebase_admin import credentials
 from firebase_admin import messaging
+from firebase_admin import db
 import os
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 class FirebaseAlertSystem:
-    def __init__(self, credential_path="firebase-adminsdk.json"):
+    def __init__(self):
         """
         Initialize the Firebase Cloud Server connection for notifications.
         Requires a valid service account JSON file.
         """
         self.initialized = False
-        if os.path.exists(credential_path):
+        # Get the path to the credential file securely from the environment
+        credential_path = os.getenv("FIREBASE_CREDENTIALS_PATH")
+        database_url = os.getenv("FIREBASE_DATABASE_URL")
+        
+        if credential_path and os.path.exists(credential_path):
             try:
                 cred = credentials.Certificate(credential_path)
-                firebase_admin.initialize_app(cred)
+                if database_url:
+                    firebase_admin.initialize_app(cred, {
+                        'databaseURL': database_url
+                    })
+                else:
+                    firebase_admin.initialize_app(cred)
                 self.initialized = True
                 print("Firebase initialized successfully.")
             except Exception as e:
@@ -61,4 +75,9 @@ class FirebaseAlertSystem:
             return
             
         print("Backend signal sent to activate Buzzer and LED.")
-        # E.g., db.reference('alerts/hardware').set({'buzzer': True, 'led': True})
+        try:
+            ref = db.reference('alerts/hardware')
+            ref.set({'buzzer': True, 'led': True})
+            print("Successfully updated Realtime Database for IoT hardware.")
+        except Exception as e:
+            print(f"Error updating database: {e}")
