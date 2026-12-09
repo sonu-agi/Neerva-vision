@@ -36,7 +36,7 @@ The pipeline is designed to run efficiently on edge devices (like the Raspberry 
 *   **Camera:** Raspberry Pi Camera Module V3, USB Webcam, or RTSP Video Stream
 *   **Communication Module:** Wi-Fi / 4G LTE Gateway / LoRa Mesh for buoy coordination
 
-### Hardware Prototypes & Alerts
+### Hardware Prototypes & Simulation Outputs
 
 <div align="center">
   <img src="assets/wa_1.jpeg" alt="Hardware Prototype 1" width="400"/>
@@ -44,12 +44,21 @@ The pipeline is designed to run efficiently on edge devices (like the Raspberry 
   <img src="assets/wa_3.jpeg" alt="Hardware Prototype 3" width="400"/>
 </div>
 
+<br/>
+
+<div align="center">
+  <img src="simulation-renders/drowning1_drowning_detect_99.jpg" alt="Drowning Detection Frame 99" width="400"/>
+  <img src="simulation-renders/drowning1_drowning_detect_1585.jpg" alt="Drowning Detection Frame 1585" width="400"/>
+</div>
+
+> **Simulation Videos:** [GitHub Drowning Render (MP4)](simulation-renders/github_drowning_render.mp4) · [Drowning Simulation Render (MP4)](simulation-renders/drowning1_render.mp4)
+
 ## 📦 Installation & Setup
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/sonu-agi/Neervan-vision.git
-cd Neervan-vision
+git clone https://github.com/sonu-agi/Neerva-vision.git
+cd Neerva-vision
 ```
 
 ### 2. Install Dependencies
