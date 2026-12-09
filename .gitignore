@@ -8,5 +8,6 @@ venv/
 .env
 .venv
 drowning-repo/
+scratch-repo*/
 firebase-adminsdk.json
 update_integration.md
